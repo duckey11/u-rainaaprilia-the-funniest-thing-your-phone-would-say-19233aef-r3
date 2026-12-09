@@ -17,7 +17,18 @@ OUTPUT_DIR = "/output"
 OUTPUT_PATH = "/output/entry.txt"
 
 
+def _check_entry(text):
+    """Fail loudly unless the entry is one non-blank line of 1-200 chars."""
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("entry must be a non-blank string")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(text) <= 200:
+        raise ValueError("entry must be 1-200 characters long")
+
+
 def main():
+    _check_entry(SENTENCE)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     data = SENTENCE.encode("utf-8")
     with open(OUTPUT_PATH, "wb") as handle:
